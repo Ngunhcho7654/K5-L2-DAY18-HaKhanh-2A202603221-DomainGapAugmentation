@@ -1,0 +1,22 @@
+{
+  "note": "Từ mix_s97_clean, bật riêng augmentation đơn giản (lật ngang, đổi màu HSV, dịch chuyển và co giãn scale) để mở rộng phổ kích thước và độ sáng bóng râm cho car và person.",
+  "real": 1,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.6,
+    "hsv_v": 0.4,
+    "scale": 0.5,
+    "translate": 0.1
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

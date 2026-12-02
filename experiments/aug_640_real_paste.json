@@ -1,0 +1,31 @@
+{
+  "note": "Từ aug_mosaic_640 (65.7), thêm offline paste_car=3 và paste_person=3 lên ảnh thật (apply_to=real, bỏ FDA gây loang màu, thêm blur/noise/jpeg nhẹ làm mượt biên) với 500 bước để bổ sung mẫu người đi bộ và xe nhỏ trực tiếp trên bối cảnh đường thật.",
+  "real": 1,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.6,
+    "hsv_v": 0.4,
+    "scale": 0.5,
+    "translate": 0.1,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "real",
+    "paste_car": 3,
+    "paste_person": 3,
+    "blur": 0.4,
+    "noise": 4,
+    "jpeg": 15
+  },
+  "iterations": 500,
+  "imgsz": 640,
+  "freeze": 10
+}

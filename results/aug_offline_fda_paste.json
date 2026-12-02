@@ -1,0 +1,99 @@
+{
+  "name": "aug_offline_fda_paste",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ aug_mosaic, thêm augmentation offline gồm FDA mượn phổ màu ảnh thật, dán thêm vật thể nhỏ (paste_car=4, paste_person=3) và blur/noise/jpeg nhẹ để làm mượt biên ghép và tăng mật độ car/person.",
+    "real": 1,
+    "synth": {
+      "count": 97,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "scale": 0.5,
+      "translate": 0.1,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "all",
+      "style": "fda",
+      "paste_car": 4,
+      "paste_person": 3,
+      "blur": 0.6,
+      "noise": 6,
+      "jpeg": 20
+    },
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 97,
+    "augmented": 127
+  },
+  "device": "cpu",
+  "train_seconds": 206,
+  "labels": "e20913fa04a3",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 10,
+        "fp": 13,
+        "ap50": 32.7,
+        "recall": 40.0,
+        "precision": 43.5
+      },
+      "car": {
+        "support": 105,
+        "tp": 69,
+        "fp": 20,
+        "ap50": 69.3,
+        "recall": 65.7,
+        "precision": 77.5
+      },
+      "all": {
+        "support": 130,
+        "tp": 79,
+        "fp": 33,
+        "ap50": 51.0,
+        "recall": 60.8,
+        "precision": 70.5
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 99.9,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 3,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 88.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 4,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 92.3
+      }
+    }
+  }
+}

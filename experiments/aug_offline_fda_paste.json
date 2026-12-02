@@ -1,0 +1,32 @@
+{
+  "note": "Từ aug_mosaic, thêm augmentation offline gồm FDA mượn phổ màu ảnh thật, dán thêm vật thể nhỏ (paste_car=4, paste_person=3) và blur/noise/jpeg nhẹ để làm mượt biên ghép và tăng mật độ car/person.",
+  "real": 1,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.6,
+    "hsv_v": 0.4,
+    "scale": 0.5,
+    "translate": 0.1,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "all",
+    "style": "fda",
+    "paste_car": 4,
+    "paste_person": 3,
+    "blur": 0.6,
+    "noise": 6,
+    "jpeg": 20
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

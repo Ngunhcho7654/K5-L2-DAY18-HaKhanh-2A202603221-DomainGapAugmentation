@@ -1,0 +1,82 @@
+{
+  "name": "mix_s97_clean",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Lọc ảnh synthetic chỉ giữ 97 ảnh ban ngày có ô tô và loại 34 ảnh xe buýt chắn ngang/lỗi capo (synth_exclude.txt) để giảm lệch miền so với mix_s100.",
+    "real": 1,
+    "synth": {
+      "count": 97,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 97,
+    "augmented": 0
+  },
+  "device": "cpu",
+  "train_seconds": 194,
+  "labels": "e20913fa04a3",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 9,
+        "fp": 10,
+        "ap50": 24.8,
+        "recall": 36.0,
+        "precision": 47.4
+      },
+      "car": {
+        "support": 105,
+        "tp": 69,
+        "fp": 15,
+        "ap50": 74.7,
+        "recall": 65.7,
+        "precision": 82.1
+      },
+      "all": {
+        "support": 130,
+        "tp": 78,
+        "fp": 25,
+        "ap50": 49.8,
+        "recall": 60.0,
+        "precision": 75.7
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 0,
+        "ap50": 99.6,
+        "recall": 96.2,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 0,
+        "ap50": 99.5,
+        "recall": 95.5,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 0,
+        "ap50": 99.5,
+        "recall": 95.8,
+        "precision": 100.0
+      }
+    }
+  }
+}

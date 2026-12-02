@@ -1,0 +1,10 @@
+{
+  "note": "Giảm synth.count từ 200 xuống 100 so với mix_s200 để tránh ảnh mô phỏng lấn át 30 ảnh thật và kiểm tra AP50 trên ảnh thật có tăng không.",
+  "real": 1,
+  "synth": {"count": 100},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,90 @@
+{
+  "name": "bal_real3_iter1000",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ aug_mosaic, tăng real từ 1 lên 3 (90 thật vs 97 synthetic sạch) để cân bằng tỷ lệ miền và tăng iterations từ 400 lên 1000 để model hội tụ đủ với mosaic và scale.",
+    "real": 3,
+    "synth": {
+      "count": 97,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "scale": 0.5,
+      "translate": 0.1,
+      "mosaic": 0.8
+    },
+    "offline": {},
+    "iterations": 1000,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 97,
+    "augmented": 0
+  },
+  "device": "cpu",
+  "train_seconds": 483,
+  "labels": "e20913fa04a3",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 13,
+        "fp": 21,
+        "ap50": 32.6,
+        "recall": 52.0,
+        "precision": 38.2
+      },
+      "car": {
+        "support": 105,
+        "tp": 69,
+        "fp": 11,
+        "ap50": 74.0,
+        "recall": 65.7,
+        "precision": 86.2
+      },
+      "all": {
+        "support": 130,
+        "tp": 82,
+        "fp": 32,
+        "ap50": 53.3,
+        "recall": 63.1,
+        "precision": 71.9
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 99.7,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 1,
+        "ap50": 99.6,
+        "recall": 95.5,
+        "precision": 95.5
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 2,
+        "ap50": 99.7,
+        "recall": 95.8,
+        "precision": 95.8
+      }
+    }
+  }
+}

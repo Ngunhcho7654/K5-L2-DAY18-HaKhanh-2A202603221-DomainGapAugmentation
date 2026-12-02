@@ -1,0 +1,32 @@
+{
+  "note": "Từ aug_640_real_paste2 (68.8), bật thêm mixup=0.15 để kiểm tra xem pha trộn ảnh mềm có giảm dự đoán thừa, tăng Precision và nâng cao AP50 trên ảnh thật không.",
+  "real": 1,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.6,
+    "hsv_v": 0.4,
+    "scale": 0.5,
+    "translate": 0.1,
+    "mosaic": 0.8,
+    "mixup": 0.15
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_car": 4,
+    "paste_person": 3,
+    "blur": 0.4,
+    "noise": 4,
+    "jpeg": 15
+  },
+  "iterations": 600,
+  "imgsz": 640,
+  "freeze": 10
+}

@@ -1,0 +1,90 @@
+{
+  "name": "aug_mosaic_640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ aug_mosaic (tốt nhất 58.8), tăng duy nhất imgsz từ 480 lên 640 để tăng độ phân giải cho ô tô nhỏ ở xa và người đi bộ nhỏ trong bóng râm.",
+    "real": 1,
+    "synth": {
+      "count": 97,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "scale": 0.5,
+      "translate": 0.1,
+      "mosaic": 0.8
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 97,
+    "augmented": 0
+  },
+  "device": "cpu",
+  "train_seconds": 383,
+  "labels": "e20913fa04a3",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 15,
+        "fp": 12,
+        "ap50": 49.9,
+        "recall": 60.0,
+        "precision": 55.6
+      },
+      "car": {
+        "support": 105,
+        "tp": 77,
+        "fp": 10,
+        "ap50": 81.5,
+        "recall": 73.3,
+        "precision": 88.5
+      },
+      "all": {
+        "support": 130,
+        "tp": 92,
+        "fp": 22,
+        "ap50": 65.7,
+        "recall": 70.8,
+        "precision": 80.7
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 20,
+        "fp": 1,
+        "ap50": 99.1,
+        "recall": 90.9,
+        "precision": 95.2
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 1,
+        "ap50": 99.5,
+        "recall": 95.8,
+        "precision": 97.9
+      }
+    }
+  }
+}

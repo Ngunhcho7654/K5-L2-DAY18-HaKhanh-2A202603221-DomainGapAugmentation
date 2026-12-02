@@ -1,0 +1,23 @@
+{
+  "note": "Từ aug_simple, bật thêm augmentation nâng cao mosaic=0.8 để ghép nhiều cảnh thật và mô phỏng trong cùng khung hình, tăng độ đa dạng bối cảnh và vật thể nhỏ.",
+  "real": 1,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.6,
+    "hsv_v": 0.4,
+    "scale": 0.5,
+    "translate": 0.1,
+    "mosaic": 0.8
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

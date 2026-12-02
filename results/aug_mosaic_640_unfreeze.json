@@ -1,0 +1,90 @@
+{
+  "name": "aug_mosaic_640_unfreeze",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ aug_mosaic_640 (65.7), chỉ đổi freeze từ 10 xuống 0 để kiểm tra việc fine-tune toàn bộ backbone ở imgsz=640 có thích nghi miền tốt hơn hay gây quên đặc trưng COCO.",
+    "real": 1,
+    "synth": {
+      "count": 97,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.6,
+      "hsv_v": 0.4,
+      "scale": 0.5,
+      "translate": 0.1,
+      "mosaic": 0.8
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 97,
+    "augmented": 0
+  },
+  "device": "cpu",
+  "train_seconds": 563,
+  "labels": "e20913fa04a3",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 10,
+        "fp": 15,
+        "ap50": 40.4,
+        "recall": 40.0,
+        "precision": 40.0
+      },
+      "car": {
+        "support": 105,
+        "tp": 66,
+        "fp": 16,
+        "ap50": 78.2,
+        "recall": 62.9,
+        "precision": 80.5
+      },
+      "all": {
+        "support": 130,
+        "tp": 76,
+        "fp": 31,
+        "ap50": 59.3,
+        "recall": 58.5,
+        "precision": 71.0
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 99.9,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 3,
+        "ap50": 98.1,
+        "recall": 95.5,
+        "precision": 87.5
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 4,
+        "ap50": 99.0,
+        "recall": 97.9,
+        "precision": 92.2
+      }
+    }
+  }
+}

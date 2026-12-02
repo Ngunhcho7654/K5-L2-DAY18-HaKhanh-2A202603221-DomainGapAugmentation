@@ -1,0 +1,15 @@
+{
+  "note": "Lọc ảnh synthetic chỉ giữ 97 ảnh ban ngày có ô tô và loại 34 ảnh xe buýt chắn ngang/lỗi capo (synth_exclude.txt) để giảm lệch miền so với mix_s100.",
+  "real": 1,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
